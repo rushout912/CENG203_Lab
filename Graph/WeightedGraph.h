@@ -17,7 +17,7 @@ struct PathResult
     std::vector<int> dist;          // dist[v]: source -> v, INF = no path
     std::vector<int> parent;        // parent[v]: vertex before v, or -1
     std::vector<int> order;         // the vertices in the order they left
-                                    // the queue / the heap
+    // the queue / the heap
     int pushes;                     // insertions into the queue / heap
 };
 
@@ -42,7 +42,7 @@ public:
 
     PathResult bfs(int source) const;                       // Q1
     std::vector<int> pathTo(const PathResult& result,
-                            int destination) const;         // Q2
+        int destination) const;         // Q2
     int  countComponents() const;                           // Q3
     int  pathCost(const std::vector<int>& path) const;      // Q4
     PathResult dijkstra(int source, int stopAt = -1) const; // Q5, Q6
