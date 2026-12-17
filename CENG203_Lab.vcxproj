@@ -140,6 +140,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Graph\Graph.cpp" />
+    <ClCompile Include="Graph\WeightedGraph.cpp" />
     <ClCompile Include="Hash\HashFunctions.cpp" />
     <ClCompile Include="Hash\HashTableChaining.cpp" />
     <ClCompile Include="Hash\HashTableOpen.cpp" />
@@ -151,6 +152,7 @@
     <ClCompile Include="Labs\Week07.cpp" />
     <ClCompile Include="Labs\Week08.cpp" />
     <ClCompile Include="Labs\Week09.cpp" />
+    <ClCompile Include="Labs\Week10.cpp" />
     <ClCompile Include="LinkedList\DoublyLinkedList.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Labs\Week02.cpp" />
@@ -168,6 +170,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Graph\Graph.h" />
+    <ClInclude Include="Graph\WeightedGraph.h" />
     <ClInclude Include="Hash\HashFunctions.h" />
     <ClInclude Include="Hash\HashTableChaining.h" />
     <ClInclude Include="Hash\HashTableOpen.h" />

@@ -24,8 +24,8 @@ CENG203_Lab/
 ├── Labs/
 │   ├── Labs.h                     # one prototype per lab: void runWeekNN();
 │   ├── Week02.cpp                 # test code of Lab #2: runWeek02()
-│   ├── Week03.cpp ... Week08.cpp
-│   └── Week09.cpp                 # test code of Lab #9: runWeek09()
+│   ├── Week03.cpp ... Week09.cpp
+│   └── Week10.cpp                 # test code of Lab #10: runWeek10()
 ├── LinkedList/                    # Labs #2 and #3 (recursive functions added in Lab #5)
 │   ├── Node.h
 │   ├── LinkedList.h, LinkedList.cpp
@@ -52,8 +52,9 @@ CENG203_Lab/
 │   ├── HashFunctions.h, HashFunctions.cpp
 │   ├── HashTableChaining.h, HashTableChaining.cpp
 │   └── HashTableOpen.h, HashTableOpen.cpp
-└── Graph/                         # Lab #9
-    └── Graph.h, Graph.cpp
+└── Graph/                         # Labs #9 and #10
+    ├── Graph.h, Graph.cpp
+    └── WeightedGraph.h, WeightedGraph.cpp
 ```
 
 **Build output.** Building creates `x64\`, `Debug\` (or `Release\`) and the hidden `.vs\` folder; in this repository Visual Studio also puts the object files into an inner `CENG203_Lab\` folder. These folders are generated, Git ignores them, and they never hold source files.
@@ -73,9 +74,9 @@ CENG203_Lab/
 
 ## Lab numbers and file names
 
-The number `NN` in `Labs\WeekNN.cpp`, the menu option and the number of the Lab Worksheet are the same: Lab Worksheet #9 → `Labs\Week09.cpp` → `runWeek09()` → menu option **9**.
+The number `NN` in `Labs\WeekNN.cpp`, the menu option and the number of the Lab Worksheet are the same: Lab Worksheet #10 → `Labs\Week10.cpp` → `runWeek10()` → menu option **10**.
 
-The course week of the lecture slides is a different number. Lab #9 (Graphs) belongs to course week 11; the upcoming Labs #10–#12 belong to course weeks 12–14.
+The course week of the lecture slides is a different number. Lab #9 (Graphs) belongs to course week 11 and Lab #10 (Graph algorithms) to course week 12; the upcoming Labs #11 and #12 belong to course weeks 13 and 14.
 
 ## Get the repository
 
@@ -116,7 +117,7 @@ Install Visual Studio 2022 (as in the lab) or Visual Studio 2026 with the **Desk
 1. Double-click the solution file: `CENG203_Lab.slnx` in this repository, `CENG203_Lab.sln` in a project created with Visual Studio 2022. You can also use **File > Open > Project/Solution**.
 2. Solution Explorer must show **Solution 'CENG203_Lab'** with the project **CENG203_Lab**, `main.cpp`, the `Labs` folder and the topic folders. If you see only folders and the toolbar says **Select Startup Item…**, you opened the folder instead of the solution – see [Troubleshooting](#troubleshooting).
 3. Select **Build > Build Solution** (**Ctrl+Shift+B**). The Output window must end with `1 succeeded`.
-4. Select **Debug > Start Without Debugging** (**Ctrl+F5**). In the menu, enter the lab number (2–9); 0 exits.
+4. Select **Debug > Start Without Debugging** (**Ctrl+F5**). In the menu, enter the lab number (2–10); 0 exits.
 
 ### Opening this repository with Visual Studio 2022
 
@@ -135,11 +136,11 @@ This repository was saved by Visual Studio 2026: the solution file has the newer
 
 ## Add a new lab to your project
 
-The example adds Lab #10. Use the folder, file and class names of your worksheet.
+The example adds Lab #11. Use the folder, file and class names of your worksheet.
 
-1. **Topic folder** (only for a new topic). Turn on **Show All Files** in Solution Explorer, right-click the project **CENG203_Lab** > **Add > New Folder**, and name the folder after the topic. With Show All Files off, the same menu offers **New Filter** instead: a filter exists only inside Visual Studio, not on disk.
+1. **Topic folder** (only for a new topic – Lab #10, for example, added its class to the existing `Graph` folder). Turn on **Show All Files** in Solution Explorer, right-click the project **CENG203_Lab** > **Add > New Folder**, and name the folder after the topic. With Show All Files off, the same menu offers **New Filter** instead: a filter exists only inside Visual Studio, not on disk.
 2. **Class files.** Right-click the topic folder > **Add > New Item…** (**Ctrl+Shift+A**) > **Header File (.h)** > `ClassName.h`. Do it again with **C++ File (.cpp)** > `ClassName.cpp`. Check that **Location** ends with the folder's name.
-3. **Test file.** Right-click the `Labs` folder > **Add > New Item…** > **C++ File (.cpp)** > `Week10.cpp`:
+3. **Test file.** Right-click the `Labs` folder > **Add > New Item…** > **C++ File (.cpp)** > `Week11.cpp`:
 
    ```cpp
    #include "Labs.h"
@@ -147,33 +148,33 @@ The example adds Lab #10. Use the folder, file and class names of your worksheet
    #include <iostream>
    using namespace std;
 
-   void runWeek10()
+   void runWeek11()
    {
-       cout << "--- Week 10 ---" << endl;
+       cout << "--- Week 11 ---" << endl;
        // the test code of the worksheet
    }
    ```
 
-4. **`Labs\Labs.h`.** At the end of the file, after `void runWeek09();`, add:
+4. **`Labs\Labs.h`.** At the end of the file, after `void runWeek10();`, add:
 
    ```cpp
-   void runWeek10();
+   void runWeek11();
    ```
 
-5. **`main.cpp`.** In the menu, after the line `cout << " 9. Week 9 - Graphs" << endl;`, add:
+5. **`main.cpp`.** In the menu, after the line `cout << "10. Week 10 - Graph algorithms" << endl;`, add:
 
    ```cpp
-           cout << "10. Week 10 - Graph algorithms" << endl;
+           cout << "11. Week 11 - String processing" << endl;
    ```
 
-   In the `switch`, after the line `case 9:  runWeek09(); break;`, add:
+   In the `switch`, after the line `case 10: runWeek10(); break;`, add:
 
    ```cpp
-           case 10: runWeek10(); break;
+           case 11: runWeek11(); break;
    ```
 
 6. **Save the project.** Select **File > Save All** (**Ctrl+Shift+S**). This writes the new files into `CENG203_Lab.vcxproj`; without it they exist on disk but are never compiled.
-7. **Build and run.** The Output window lists every `.cpp` it compiles – look for `Week10.cpp` and your new class file. Run with **Ctrl+F5** and choose **10**.
+7. **Build and run.** The Output window lists every `.cpp` it compiles – look for `Week11.cpp` and your new class file. Run with **Ctrl+F5** and choose **11**.
 8. **Commit and push** at the end of the lab.
 
 ## Check that every file is in the project
@@ -187,12 +188,12 @@ cd C:\CENG203\CENG203_Lab
 Select-String -Path CENG203_Lab.vcxproj -Pattern 'ClCompile Include|ClInclude Include'
 ```
 
-Every `.cpp` needs one `<ClCompile Include="…" />` line and every `.h` one `<ClInclude Include="…" />` line. Paths are relative to the `.vcxproj` and use backslashes. Compare the result with the [layout](#repository-layout). For Lab #9 these lines are needed:
+Every `.cpp` needs one `<ClCompile Include="…" />` line and every `.h` one `<ClInclude Include="…" />` line. Paths are relative to the `.vcxproj` and use backslashes. Compare the result with the [layout](#repository-layout). For Lab #10 these lines are needed:
 
 ```xml
-<ClCompile Include="Labs\Week09.cpp" />
-<ClCompile Include="Graph\Graph.cpp" />
-<ClInclude Include="Graph\Graph.h" />
+<ClCompile Include="Labs\Week10.cpp" />
+<ClCompile Include="Graph\WeightedGraph.cpp" />
+<ClInclude Include="Graph\WeightedGraph.h" />
 ```
 
 **Repair.** In Solution Explorer, turn on **Show All Files**, right-click the greyed file, choose **Include In Project**, then **File > Save All**. Or by hand:
@@ -215,6 +216,7 @@ Every `.cpp` needs one `<ClCompile Include="…" />` line and every `.h` one `<C
 | `fatal error C1083: Cannot open include file: 'Graph.h'` | Wrong relative path. | From `Labs\WeekNN.cpp` write `"../Graph/Graph.h"`; from `main.cpp` write `"Labs/Labs.h"`. |
 | `error C2511: … overloaded member function not found in 'Graph'` | The first line of the body in the `.cpp` differs from the declaration in the `.h` – often the `const` at the end is missing. | Copy the line from the header, put `ClassName::` before the name and keep the `const`. |
 | `error C2662: … cannot convert 'this' pointer from 'const Graph' to 'Graph &'` | A `const` function calls a function that is not `const`. | Add `const` to the called function, in the `.h` and in the `.cpp`. |
+| `error C2572: … redefinition of default argument: parameter 2` | A default value such as `= -1` was typed again in the `.cpp`. | Write a default value only once, in the declaration in the `.h`. |
 | `error C2065: 'queue': undeclared identifier` or `error C2039: 'list': is not a member of 'std'` | A library header is missing, or a header uses a name without `std::`. | Add `#include <queue>`, `<list>` or `<vector>` to the file that uses the name; write `std::` inside headers. |
 | `LNK1168: cannot open …\CENG203_Lab.exe for writing` | The program from the previous run is still open. | Close the console window and build again. |
 | The program behaves like an old version. | The build failed and the old `.exe` was started. | Read the Output window, then **Build > Rebuild Solution**. |
@@ -234,12 +236,12 @@ Every `.cpp` needs one `<ClCompile Include="…" />` line and every `.h` one `<C
 | #7 | 19.11.2026 | 7 – `Labs/Week07.cpp` | `Heap/` | Heaps and priority queues: the array as a tree, insert and bubble up, remove the maximum and bubble down, order analysis, a priority queue. |
 | #8 | 03.12.2026 | 8 – `Labs/Week08.cpp` | `Hash/` | Hashing and hash tables: hash functions, separate chaining, linear and quadratic probing, double hashing, load factor, removal with tombstones. |
 | #9 | 10.12.2026 | 9 – `Labs/Week09.cpp` | `Graph/` | Graphs and graph representations: adjacency lists and adjacency matrix, degrees, cycle detection with depth-first search, DAGs, topological sort (Kahn's method). |
+| #10 | 17.12.2026 | 10 – `Labs/Week10.cpp` | `Graph/` | Graph algorithms: breadth-first search, shortest paths by number of edges, rebuilding a path from the parents, connected components, weighted graphs, Dijkstra's algorithm with a min-heap, negative weights, choosing a shortest-path algorithm. |
 
 ### Upcoming labs
 
 | Lab | Course week | Menu option and test file | Topics |
 |---|---|---|---|
-| #10 | Week 12 | 10 – `Labs/Week10.cpp` | Graph algorithms |
 | #11 | Week 13 | 11 – `Labs/Week11.cpp` | String processing and searching algorithms |
 | #12 | Week 14 | 12 – `Labs/Week12.cpp` | Sorting and searching algorithms (review and integration) |
 
