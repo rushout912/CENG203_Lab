@@ -7,16 +7,16 @@ int main()                          // the ONLY main() of the project
     int choice;
     do {
         cout << "\n===== CENG203 Data Structures Lab =====" << endl;
-        cout << " 2. Week 2 - Project structure test" << endl;
-        cout << " 3. Week 3 - Linked lists" << endl;
-        cout << " 4. Week 4 - Stacks and queues" << endl;
-        cout << " 5. Week 5 - Recursion" << endl;
-        cout << " 6. Week 6 - Trees and BSTs" << endl;
-        cout << " 7. Week 7 - Heaps and priority queues" << endl;
-        cout << " 8. Week 8 - Hashing and hash tables" << endl;
-        cout << " 9. Week 9 - Graphs" << endl;
-        cout << "10. Week 10 - Graph algorithms" << endl;
-		cout << "11. Week 11 - String processing and operations" << endl;
+        cout << " 2. Labs/Lab#02.cpp - Project structure test" << endl;
+        cout << " 3. Labs/Lab#03.cpp - Linked lists" << endl;
+        cout << " 4. Labs/Lab#04.cpp - Stacks and queues" << endl;
+        cout << " 5. Labs/Lab#05.cpp - Recursion" << endl;
+        cout << " 6. Labs/Lab#06.cpp - Trees and BSTs" << endl;
+        cout << " 7. Labs/Lab#07.cpp - Heaps and priority queues" << endl;
+        cout << " 8. Labs/Lab#08.cpp - Hashing and hash tables" << endl;
+        cout << " 9. Labs/Lab#09.cpp - Graphs" << endl;
+        cout << "10. Labs/Lab#10.cpp - Graph algorithms" << endl;
+		cout << "11. Labs/Lab#11.cpp - String processing and searching algorithms" << endl;
         cout << " 0. Exit" << endl;
         cout << "Your choice: ";
         cin >> choice;

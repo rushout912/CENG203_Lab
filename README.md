@@ -24,8 +24,8 @@ CENG203_Lab/
 ├── Labs/
 │   ├── Labs.h                     # one prototype per lab: void runWeekNN();
 │   ├── Week02.cpp                 # test code of Lab #2: runWeek02()
-│   ├── Week03.cpp ... Week09.cpp
-│   └── Week10.cpp                 # test code of Lab #10: runWeek10()
+│   ├── Week03.cpp ... Week10.cpp
+│   └── Week11.cpp                 # test code of Lab #11: runWeek11()
 ├── LinkedList/                    # Labs #2 and #3 (recursive functions added in Lab #5)
 │   ├── Node.h
 │   ├── LinkedList.h, LinkedList.cpp
@@ -52,9 +52,11 @@ CENG203_Lab/
 │   ├── HashFunctions.h, HashFunctions.cpp
 │   ├── HashTableChaining.h, HashTableChaining.cpp
 │   └── HashTableOpen.h, HashTableOpen.cpp
-└── Graph/                         # Labs #9 and #10
-    ├── Graph.h, Graph.cpp
-    └── WeightedGraph.h, WeightedGraph.cpp
+├── Graph/                         # Labs #9 and #10
+│   ├── Graph.h, Graph.cpp
+│   └── WeightedGraph.h, WeightedGraph.cpp
+└── Strings/                       # Lab #11
+    └── StringOps.h, StringOps.cpp
 ```
 
 **Build output.** Building creates `x64\`, `Debug\` (or `Release\`) and the hidden `.vs\` folder; in this repository Visual Studio also puts the object files into an inner `CENG203_Lab\` folder. These folders are generated, Git ignores them, and they never hold source files.
@@ -74,9 +76,9 @@ CENG203_Lab/
 
 ## Lab numbers and file names
 
-The number `NN` in `Labs\WeekNN.cpp`, the menu option and the number of the Lab Worksheet are the same: Lab Worksheet #10 → `Labs\Week10.cpp` → `runWeek10()` → menu option **10**.
+The number `NN` in `Labs\WeekNN.cpp`, the menu option and the number of the Lab Worksheet are the same: Lab Worksheet #11 → `Labs\Week11.cpp` → `runWeek11()` → menu option **11**.
 
-The course week of the lecture slides is a different number. Lab #9 (Graphs) belongs to course week 11 and Lab #10 (Graph algorithms) to course week 12; the upcoming Labs #11 and #12 belong to course weeks 13 and 14.
+The course week of the lecture slides is a different number. Lab #9 (Graphs) belongs to course week 11, Lab #10 (Graph algorithms) to course week 12, and Lab #11 (String processing and searching algorithms) to course week 13; the upcoming Lab #12 belongs to course week 14.
 
 ## Get the repository
 
@@ -117,7 +119,7 @@ Install Visual Studio 2022 (as in the lab) or Visual Studio 2026 with the **Desk
 1. Double-click the solution file: `CENG203_Lab.slnx` in this repository, `CENG203_Lab.sln` in a project created with Visual Studio 2022. You can also use **File > Open > Project/Solution**.
 2. Solution Explorer must show **Solution 'CENG203_Lab'** with the project **CENG203_Lab**, `main.cpp`, the `Labs` folder and the topic folders. If you see only folders and the toolbar says **Select Startup Item…**, you opened the folder instead of the solution – see [Troubleshooting](#troubleshooting).
 3. Select **Build > Build Solution** (**Ctrl+Shift+B**). The Output window must end with `1 succeeded`.
-4. Select **Debug > Start Without Debugging** (**Ctrl+F5**). In the menu, enter the lab number (2–10); 0 exits.
+4. Select **Debug > Start Without Debugging** (**Ctrl+F5**). In the menu, enter the lab number (2–11); 0 exits.
 
 ### Opening this repository with Visual Studio 2022
 
@@ -136,11 +138,11 @@ This repository was saved by Visual Studio 2026: the solution file has the newer
 
 ## Add a new lab to your project
 
-The example adds Lab #11. Use the folder, file and class names of your worksheet.
+The example adds Lab #12. Use the folder, file and class names of your worksheet.
 
 1. **Topic folder** (only for a new topic – Lab #10, for example, added its class to the existing `Graph` folder). Turn on **Show All Files** in Solution Explorer, right-click the project **CENG203_Lab** > **Add > New Folder**, and name the folder after the topic. With Show All Files off, the same menu offers **New Filter** instead: a filter exists only inside Visual Studio, not on disk.
 2. **Class files.** Right-click the topic folder > **Add > New Item…** (**Ctrl+Shift+A**) > **Header File (.h)** > `ClassName.h`. Do it again with **C++ File (.cpp)** > `ClassName.cpp`. Check that **Location** ends with the folder's name.
-3. **Test file.** Right-click the `Labs` folder > **Add > New Item…** > **C++ File (.cpp)** > `Week11.cpp`:
+3. **Test file.** Right-click the `Labs` folder > **Add > New Item…** > **C++ File (.cpp)** > `Week12.cpp`:
 
    ```cpp
    #include "Labs.h"
@@ -148,33 +150,33 @@ The example adds Lab #11. Use the folder, file and class names of your worksheet
    #include <iostream>
    using namespace std;
 
-   void runWeek11()
+   void runWeek12()
    {
-       cout << "--- Week 11 ---" << endl;
+       cout << "--- Week 12 ---" << endl;
        // the test code of the worksheet
    }
    ```
 
-4. **`Labs\Labs.h`.** At the end of the file, after `void runWeek10();`, add:
+4. **`Labs\Labs.h`.** At the end of the file, after `void runWeek11();`, add:
 
    ```cpp
-   void runWeek11();
+   void runWeek12();
    ```
 
-5. **`main.cpp`.** In the menu, after the line `cout << "10. Week 10 - Graph algorithms" << endl;`, add:
+5. **`main.cpp`.** In the menu, after the line `cout << "11. Labs/Lab#11.cpp - String processing and operations" << endl;`, add:
 
    ```cpp
-           cout << "11. Week 11 - String processing" << endl;
+           cout << "12. Labs/Lab#12.cpp - Sorting and searching" << endl;
    ```
 
-   In the `switch`, after the line `case 10: runWeek10(); break;`, add:
+   In the `switch`, after the line `case 11: runWeek11(); break;`, add:
 
    ```cpp
-           case 11: runWeek11(); break;
+           case 12: runWeek12(); break;
    ```
 
 6. **Save the project.** Select **File > Save All** (**Ctrl+Shift+S**). This writes the new files into `CENG203_Lab.vcxproj`; without it they exist on disk but are never compiled.
-7. **Build and run.** The Output window lists every `.cpp` it compiles – look for `Week11.cpp` and your new class file. Run with **Ctrl+F5** and choose **11**.
+7. **Build and run.** The Output window lists every `.cpp` it compiles – look for `Week12.cpp` and your new class file. Run with **Ctrl+F5** and choose **12**.
 8. **Commit and push** at the end of the lab.
 
 ## Check that every file is in the project
@@ -188,12 +190,12 @@ cd C:\CENG203\CENG203_Lab
 Select-String -Path CENG203_Lab.vcxproj -Pattern 'ClCompile Include|ClInclude Include'
 ```
 
-Every `.cpp` needs one `<ClCompile Include="…" />` line and every `.h` one `<ClInclude Include="…" />` line. Paths are relative to the `.vcxproj` and use backslashes. Compare the result with the [layout](#repository-layout). For Lab #10 these lines are needed:
+Every `.cpp` needs one `<ClCompile Include="…" />` line and every `.h` one `<ClInclude Include="…" />` line. Paths are relative to the `.vcxproj` and use backslashes. Compare the result with the [layout](#repository-layout). For Lab #11 these lines are needed:
 
 ```xml
-<ClCompile Include="Labs\Week10.cpp" />
-<ClCompile Include="Graph\WeightedGraph.cpp" />
-<ClInclude Include="Graph\WeightedGraph.h" />
+<ClCompile Include="Labs\Week11.cpp" />
+<ClCompile Include="Strings\StringOps.cpp" />
+<ClInclude Include="Strings\StringOps.h" />
 ```
 
 **Repair.** In Solution Explorer, turn on **Show All Files**, right-click the greyed file, choose **Include In Project**, then **File > Save All**. Or by hand:
@@ -237,12 +239,12 @@ Every `.cpp` needs one `<ClCompile Include="…" />` line and every `.h` one `<C
 | #8 | 03.12.2026 | 8 – `Labs/Week08.cpp` | `Hash/` | Hashing and hash tables: hash functions, separate chaining, linear and quadratic probing, double hashing, load factor, removal with tombstones. |
 | #9 | 10.12.2026 | 9 – `Labs/Week09.cpp` | `Graph/` | Graphs and graph representations: adjacency lists and adjacency matrix, degrees, cycle detection with depth-first search, DAGs, topological sort (Kahn's method). |
 | #10 | 17.12.2026 | 10 – `Labs/Week10.cpp` | `Graph/` | Graph algorithms: breadth-first search, shortest paths by number of edges, rebuilding a path from the parents, connected components, weighted graphs, Dijkstra's algorithm with a min-heap, negative weights, choosing a shortest-path algorithm. |
+| #11 | 24.12.2026 | 11 – `Labs/Week11.cpp` | `Strings/` | String processing and searching algorithms: `std::string` operations, string equality vs. C-string pointer comparison, prefixes and suffixes, match length at a shift, naive (brute-force) pattern matching, longest prefix-suffix (LPS) table by definition and in one pass, Knuth–Morris–Pratt (KMP) search, and comparison counts. |
 
 ### Upcoming labs
 
 | Lab | Course week | Menu option and test file | Topics |
 |---|---|---|---|
-| #11 | Week 13 | 11 – `Labs/Week11.cpp` | String processing and searching algorithms |
 | #12 | Week 14 | 12 – `Labs/Week12.cpp` | Sorting and searching algorithms (review and integration) |
 
 The worksheet of each lab names the folders and files it adds.
